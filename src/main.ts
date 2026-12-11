@@ -1,11 +1,8 @@
-
 const root: HTMLElement = document.documentElement as HTMLElement;
 let hue: number = parseFloat(getComputedStyle(root).getPropertyValue("--hue")) || 0;
 
 // respect user preference for reduced motion
-const prefersReducedMotion: boolean = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
+const prefersReducedMotion: boolean = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (prefersReducedMotion) {
   root.style.setProperty("--hue", String(hue));
